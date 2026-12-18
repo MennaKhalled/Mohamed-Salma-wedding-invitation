@@ -1,0 +1,330 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@300;400;500&display=swap');
+
+:root {
+    --ivory: #F8F4EE;
+    --blush: #E8D8D1;
+    --rose: #C9A69B;
+    --mauve: #8B6862;
+    --brown: #51413D;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--ivory);
+    color: var(--brown);
+    font-family: 'Cormorant Garamond', serif;
+    min-height: 100vh;
+}
+
+/* Envelope Screen */
+
+.envelope-screen {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 35px 20px;
+    background:
+        radial-gradient(ellipse at center, #fffdf9 0%, var(--ivory) 75%);
+    transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+
+.intro-text {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.intro-text p,
+.footer-note,
+.invitation-label {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 9px;
+    letter-spacing: 4px;
+    color: var(--mauve);
+}
+
+.intro-text h1 {
+    font-size: clamp(25px, 5vw, 38px);
+    font-weight: 400;
+    font-style: italic;
+    margin-top: 14px;
+}
+
+/* Envelope */
+
+.envelope-wrapper {
+    width: min(330px, 82vw);
+    perspective: 1000px;
+    margin-bottom: 45px;
+}
+
+.envelope {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1.5 / 1;
+    filter: drop-shadow(0 18px 22px rgba(81, 65, 61, 0.13));
+}
+
+.envelope-back,
+.envelope-paper,
+.envelope-left,
+.envelope-right,
+.envelope-bottom,
+.envelope-top {
+    position: absolute;
+    inset: 0;
+}
+
+.envelope-back {
+    background: #DCC8BA;
+}
+
+.envelope-paper {
+    background: #FFFCF7;
+    width: 85%;
+    height: 82%;
+    left: 7.5%;
+    top: 5%;
+    transition: transform 1s ease;
+}
+
+.envelope-left {
+    background: #E9D9CC;
+    clip-path: polygon(0 0, 50% 50%, 0 100%);
+}
+
+.envelope-right {
+    background: #D9C4B7;
+    clip-path: polygon(100% 0, 50% 50%, 100% 100%);
+}
+
+.envelope-bottom {
+    background: #E4D1C5;
+    clip-path: polygon(0 100%, 50% 48%, 100% 100%);
+}
+
+.envelope-top {
+    background: #F1E4D9;
+    clip-path: polygon(0 0, 100% 0, 50% 55%);
+    transform-origin: top center;
+    transition: transform 0.9s ease;
+    z-index: 3;
+}
+
+.wax-seal {
+    position: absolute;
+    z-index: 4;
+    left: 50%;
+    top: 53%;
+    transform: translate(-50%, -50%);
+    width: 43px;
+    height: 43px;
+    border-radius: 50%;
+    background: #9D6865;
+    color: #F9EDE3;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 23px;
+    font-style: italic;
+    box-shadow: 0 3px 8px #7e555044;
+    transition: opacity 0.4s ease;
+}
+
+/* Opening Animation */
+
+.envelope.open .envelope-top {
+    transform: rotateX(180deg);
+}
+
+.envelope.open .wax-seal {
+    opacity: 0;
+}
+
+.envelope.open .envelope-paper {
+    transform: translateY(-75%);
+}
+
+/* Open Button */
+
+.open-button {
+    border: 1px solid var(--rose);
+    background: transparent;
+    color: var(--mauve);
+    padding: 15px 35px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 9px;
+    letter-spacing: 3px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.open-button:hover {
+    background: var(--mauve);
+    color: white;
+}
+
+.footer-note {
+    font-size: 8px;
+    margin-top: 55px;
+}
+
+/* Invitation Screen */
+
+.invitation-screen {
+    display: none;
+    min-height: 100vh;
+    padding: 45px 20px;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: var(--ivory);
+    opacity: 0;
+    transition: opacity 1.2s ease;
+}
+
+.invitation-screen.show {
+    opacity: 1;
+}
+
+.invitation-content {
+    width: min(100%, 520px);
+    padding: 65px 25px;
+    border: 1px solid #DCC8BA;
+    outline: 1px solid #DCC8BA;
+    outline-offset: 7px;
+}
+
+.invitation-content h1 {
+    font-size: clamp(48px, 10vw, 75px);
+    font-weight: 400;
+    margin: 35px 0 20px;
+    color: var(--mauve);
+}
+
+.invitation-content h1 span {
+    font-style: italic;
+    color: var(--rose);
+}
+
+.invitation-message {
+    font-size: 21px;
+    font-style: italic;
+    line-height: 1.7;
+}
+
+.floral-divider {
+    color: var(--rose);
+    font-size: 25px;
+    margin: 35px 0;
+}
+
+.invitation-date {
+    font-family: 'Montserrat', sans-serif;
+    letter-spacing: 4px;
+    font-size: 10px;
+}
+
+.invitation-content h2 {
+    font-size: 35px;
+    font-weight: 400;
+    margin: 15px 0 25px;
+    color: var(--mauve);
+}
+
+.invitation-location {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px;
+    letter-spacing: 3px;
+    line-height: 2.5;
+}
+
+.closing-message {
+    font-size: 20px;
+    font-style: italic;
+    margin-top: 40px;
+}
+
+.brand-name {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 9px;
+    letter-spacing: 5px;
+    color: var(--rose);
+    margin-top: 45px;
+}
+
+/* Responsive */
+
+@media (max-width: 480px) {
+    .intro-text {
+        margin-bottom: 35px;
+    }
+
+    .invitation-content {
+        padding: 50px 18px;
+    }
+}
+
+
+
+
+/* Floating Music Button */
+
+.music-button {
+    position: fixed;
+    right: 20px;
+    bottom: 25px;
+    z-index: 200;
+
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    padding: 12px 17px;
+    border: 1px solid #C9A69B;
+    border-radius: 50px;
+
+    background: rgba(248, 244, 238, 0.94);
+    color: #8B6862;
+
+    font-family: 'Montserrat', sans-serif;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+
+    cursor: pointer;
+    box-shadow: 0 4px 18px rgba(81, 65, 61, 0.10);
+    backdrop-filter: blur(8px);
+
+    transition: all 0.3s ease;
+}
+
+.music-button:hover {
+    background: #8B6862;
+    color: #fff;
+}
+
+.music-button span:first-child {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 23px;
+}
+
+.music-button.playing span:first-child {
+    animation: musicPulse 1.2s infinite ease-in-out;
+}
+
+@keyframes musicPulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.3);
+    }
+}

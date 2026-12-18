@@ -1,0 +1,97 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wedding Invitation | MemKeep</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Envelope Opening Screen -->
+    <main class="envelope-screen" id="envelopeScreen">
+
+        <div class="intro-text">
+            <p>A SPECIAL INVITATION</p>
+            <h1>Something beautiful awaits...</h1>
+        </div>
+
+        <div class="envelope-wrapper">
+
+            <div class="envelope">
+                <div class="envelope-back"></div>
+                <div class="envelope-paper"></div>
+                <div class="envelope-left"></div>
+                <div class="envelope-right"></div>
+                <div class="envelope-bottom"></div>
+                <div class="envelope-top"></div>
+
+                <div class="wax-seal">M</div>
+            </div>
+
+        </div>
+
+        <button id="openButton" class="open-button">
+            OPEN YOUR INVITATION
+        </button>
+
+        <p class="footer-note">MADE WITH LOVE BY MEMKEEP</p>
+
+    </main>
+        
+
+    <!-- Background Wedding Music -->
+    <audio id="weddingMusic" loop preload="auto">
+        <source src="assets/wedding-song.mp3" type="audio/mpeg">
+    </audio>
+
+
+    <!-- Wedding Invitation Screen -->
+    <main class="invitation-screen" id="invitationScreen">
+
+
+        <!-- Floating Music Button -->
+        <button id="musicButton" class="music-button" aria-label="Play music">
+            <span id="musicIcon">♫</span>
+            <span id="musicText">PLAY MUSIC</span>
+        </button>
+
+        <div class="invitation-content">
+
+            <p class="invitation-label">TOGETHER WITH THEIR FAMILIES</p>
+
+            <h1>Mohamed <span>&</span> Salma</h1>
+
+            <p class="invitation-message">
+                Joyfully invite you to celebrate
+                their wedding day.
+            </p>
+
+            <div class="floral-divider">✦ ❀ ✦</div>
+
+            <p class="invitation-date">SATURDAY</p>
+
+            <h2>25 . 06 . 2027</h2>
+
+            <p class="invitation-location">
+                THE GRAND CELEBRATION<br>
+                CAIRO, EGYPT
+            </p>
+
+            <p class="closing-message">
+                We can't wait to celebrate with you.
+            </p>
+
+            <p class="brand-name">MEMKEEP</p>
+
+        </div>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
