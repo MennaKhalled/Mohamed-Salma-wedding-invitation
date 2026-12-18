@@ -1,38 +1,76 @@
+// Entrance: tap anywhere -> door video -> invitation
 
-const openButton = document.getElementById("openButton");
-const envelope = document.querySelector(".envelope");
-
-const envelopeScreen = document.getElementById("envelopeScreen");
+const entryScreen = document.getElementById("entryScreen");
+const entryVideo = document.getElementById("entryVideo");
 const invitationScreen = document.getElementById("invitationScreen");
 
-openButton.addEventListener("click", function () {
+let entryStarted = false;
+let invitationRevealed = false;
 
-    // Start envelope opening animation
-    envelope.classList.add("open");
+function beginEntrance() {
 
-    openButton.disabled = true;
+    if (entryStarted) return;
+    entryStarted = true;
 
-    // Hide envelope and reveal invitation
+    entryScreen.classList.add("started");
+
+    // This tap is the user gesture the browser needs: unlock the music now,
+    // so it can start by itself when the video ends.
+    unlockWeddingMusic();
+
+    // Show the video only once its first frame is on screen (no black flash)
+    entryVideo.addEventListener("playing", function () {
+        entryScreen.classList.add("video-on");
+    }, { once: true });
+
+    const playAttempt = entryVideo.play();
+
+    if (playAttempt !== undefined) {
+        playAttempt.catch(function (error) {
+            console.log("Entrance video could not play:", error);
+            revealInvitation();
+        });
+    }
+}
+
+function revealInvitation() {
+
+    if (invitationRevealed) return;
+    invitationRevealed = true;
+
+    invitationScreen.style.display = "flex";
+    document.body.classList.remove("entry-active");
+    window.scrollTo(0, 0);
+
+    // Cross-fade: invitation fades in while the entrance fades out
+    requestAnimationFrame(function () {
+        invitationScreen.classList.add("show");
+        entryScreen.classList.add("leaving");
+
+        // Start wedding music automatically
+        startWeddingMusic();
+    });
+
     setTimeout(function () {
+        entryScreen.style.display = "none";
+    }, 1000);
+}
 
-        envelopeScreen.style.opacity = "0";
+entryScreen.addEventListener("click", beginEntrance);
 
-        setTimeout(function () {
+entryScreen.addEventListener("keydown", function (event) {
+    if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        beginEntrance();
+    }
+});
 
-            envelopeScreen.style.display = "none";
-            invitationScreen.style.display = "flex";
+// Video finished (or the file is missing / broken): open the invitation
+entryVideo.addEventListener("ended", revealInvitation);
 
-            requestAnimationFrame(function () {
-                invitationScreen.classList.add("show");
-
-                // Start wedding music automatically
-                startWeddingMusic();
-            });
-
-        }, 800);
-
-    }, 1200);
-
+entryVideo.addEventListener("error", function () {
+    console.log("Entrance video failed to load (check assets/entervideo.mp4)");
+    if (entryStarted) revealInvitation();
 });
 
 
@@ -45,6 +83,29 @@ const musicIcon = document.getElementById("musicIcon");
 const musicText = document.getElementById("musicText");
 
 let musicIsPlaying = false;
+
+
+// Called on the first tap: play-then-pause silently so the browser
+// allows the music to start later without another tap.
+function unlockWeddingMusic() {
+
+    weddingMusic.muted = true;
+
+    const unlock = weddingMusic.play();
+
+    if (unlock !== undefined) {
+        unlock.then(function () {
+            // If the invitation is already open, leave the music playing
+            if (!invitationRevealed) {
+                weddingMusic.pause();
+                weddingMusic.currentTime = 0;
+            }
+            weddingMusic.muted = false;
+        }).catch(function () {
+            weddingMusic.muted = false;
+        });
+    }
+}
 
 // Start music automatically when invitation appears
 function startWeddingMusic() {

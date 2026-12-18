@@ -1,5 +1,5 @@
 
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@300;400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@300;400;500&family=Amiri:wght@400;700&display=swap');
 
 :root {
     --ivory: #F8F4EE;
@@ -22,158 +22,141 @@ body {
     min-height: 100vh;
 }
 
-/* Envelope Screen */
+/* Entrance Screen */
 
-.envelope-screen {
-    min-height: 100vh;
+body.entry-active {
+    overflow: hidden;
+}
+
+.entry-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
     display: flex;
-    flex-direction: column;
-    align-items: center;
     justify-content: center;
-    padding: 35px 20px;
-    background:
-        radial-gradient(ellipse at center, #fffdf9 0%, var(--ivory) 75%);
-    transition: opacity 0.8s ease, visibility 0.8s ease;
+    background: #EFE2D8;
+    cursor: pointer;
+    overflow: hidden;
+    transition: opacity 0.9s ease;
+    -webkit-tap-highlight-color: transparent;
 }
 
-.intro-text {
+.entry-screen:focus-visible {
+    outline: 2px solid var(--mauve);
+    outline-offset: -6px;
+}
+
+/* On wide screens the portrait image sits centered at full height */
+.entry-stage {
+    position: relative;
+    height: 100vh;
+    height: 100dvh;
+    width: min(100vw, calc(100vh * 9 / 16));
+    width: min(100vw, calc(100dvh * 9 / 16));
+    overflow: hidden;
+}
+
+.entry-image,
+.entry-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    user-select: none;
+}
+
+.entry-video {
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    background: transparent;
+}
+
+.entry-screen.video-on .entry-video {
+    opacity: 1;
+}
+
+/* Soft ivory fade so the text stays readable over the petals */
+.entry-stage::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 42%;
+    background: linear-gradient(to top,
+        rgba(248, 244, 238, 0.94) 0%,
+        rgba(248, 244, 238, 0.7) 45%,
+        rgba(248, 244, 238, 0) 100%);
+    pointer-events: none;
+    transition: opacity 0.6s ease;
+}
+
+.entry-prompt {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 2;
+    padding: 0 24px calc(44px + env(safe-area-inset-bottom, 0px));
     text-align: center;
-    margin-bottom: 45px;
+    transition: opacity 0.6s ease;
 }
 
-.intro-text p,
-.footer-note,
+.entry-title {
+    font-family: 'Birthstone', cursive;
+    font-size: clamp(32px, 6vw, 40px);
+    font-weight: 400;
+    font-style: normal;
+    line-height: 1.5;
+    color: var(--brown);
+    text-shadow: 0 2px 7px rgba(70, 45, 30, 0.18);
+    animation: entryBreath 2.6s ease-in-out infinite;
+
+}
+
+.entry-subtitle {
+    font-family: 'Aref Ruqaa', serif;
+    font-size: clamp(23px, 5.8vw, 29px);
+    font-weight: 400;
+    margin-top: 5px;
+    color: var(--mauve);
+    text-shadow: 0 2px 6px rgba(70, 45, 30, 0.18);
+    animation: entryBreath 2.6s ease-in-out infinite;
+}
+
+@keyframes entryBreath {
+    0%, 100% { opacity: 0.55; }
+    50%      { opacity: 1; }
+}
+
+/* After the tap: text and fade step aside while the video plays */
+.entry-screen.started {
+    cursor: default;
+}
+
+.entry-screen.started .entry-prompt,
+.entry-screen.started .entry-stage::after {
+    opacity: 0;
+}
+
+.entry-screen.leaving {
+    opacity: 0;
+    pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .entry-subtitle {
+        animation: none;
+    }
+}
+
 .invitation-label {
     font-family: 'Montserrat', sans-serif;
     font-size: 9px;
     letter-spacing: 4px;
     color: var(--mauve);
-}
-
-.intro-text h1 {
-    font-size: clamp(25px, 5vw, 38px);
-    font-weight: 400;
-    font-style: italic;
-    margin-top: 14px;
-}
-
-/* Envelope */
-
-.envelope-wrapper {
-    width: min(330px, 82vw);
-    perspective: 1000px;
-    margin-bottom: 45px;
-}
-
-.envelope {
-    position: relative;
-    width: 100%;
-    aspect-ratio: 1.5 / 1;
-    filter: drop-shadow(0 18px 22px rgba(81, 65, 61, 0.13));
-}
-
-.envelope-back,
-.envelope-paper,
-.envelope-left,
-.envelope-right,
-.envelope-bottom,
-.envelope-top {
-    position: absolute;
-    inset: 0;
-}
-
-.envelope-back {
-    background: #DCC8BA;
-}
-
-.envelope-paper {
-    background: #FFFCF7;
-    width: 85%;
-    height: 82%;
-    left: 7.5%;
-    top: 5%;
-    transition: transform 1s ease;
-}
-
-.envelope-left {
-    background: #E9D9CC;
-    clip-path: polygon(0 0, 50% 50%, 0 100%);
-}
-
-.envelope-right {
-    background: #D9C4B7;
-    clip-path: polygon(100% 0, 50% 50%, 100% 100%);
-}
-
-.envelope-bottom {
-    background: #E4D1C5;
-    clip-path: polygon(0 100%, 50% 48%, 100% 100%);
-}
-
-.envelope-top {
-    background: #F1E4D9;
-    clip-path: polygon(0 0, 100% 0, 50% 55%);
-    transform-origin: top center;
-    transition: transform 0.9s ease;
-    z-index: 3;
-}
-
-.wax-seal {
-    position: absolute;
-    z-index: 4;
-    left: 50%;
-    top: 53%;
-    transform: translate(-50%, -50%);
-    width: 43px;
-    height: 43px;
-    border-radius: 50%;
-    background: #9D6865;
-    color: #F9EDE3;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-size: 23px;
-    font-style: italic;
-    box-shadow: 0 3px 8px #7e555044;
-    transition: opacity 0.4s ease;
-}
-
-/* Opening Animation */
-
-.envelope.open .envelope-top {
-    transform: rotateX(180deg);
-}
-
-.envelope.open .wax-seal {
-    opacity: 0;
-}
-
-.envelope.open .envelope-paper {
-    transform: translateY(-75%);
-}
-
-/* Open Button */
-
-.open-button {
-    border: 1px solid var(--rose);
-    background: transparent;
-    color: var(--mauve);
-    padding: 15px 35px;
-    font-family: 'Montserrat', sans-serif;
-    font-size: 9px;
-    letter-spacing: 3px;
-    cursor: pointer;
-    transition: all 0.3s ease;
-}
-
-.open-button:hover {
-    background: var(--mauve);
-    color: white;
-}
-
-.footer-note {
-    font-size: 8px;
-    margin-top: 55px;
 }
 
 /* Invitation Screen */
@@ -263,10 +246,6 @@ body {
 /* Responsive */
 
 @media (max-width: 480px) {
-    .intro-text {
-        margin-bottom: 35px;
-    }
-
     .invitation-content {
         padding: 50px 18px;
     }

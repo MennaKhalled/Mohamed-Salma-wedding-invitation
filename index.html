@@ -7,41 +7,34 @@
     <title>Wedding Invitation | MemKeep</title>
 
     <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Birthstone&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=El+Messiri:wght@400;500;600;700&display=swap" rel="stylesheet">    
 </head>
 
-<body>
+<body class="entry-active">
 
-    <!-- Envelope Opening Screen -->
-    <main class="envelope-screen" id="envelopeScreen">
+    <!-- Entrance Screen: hallway image, tap anywhere to open the door -->
+    <main class="entry-screen" id="entryScreen" role="button" tabindex="0"
+          aria-label="Click to the door. اضغط لفتح الباب">
 
-        <div class="intro-text">
-            <p>A SPECIAL INVITATION</p>
-            <h1>Something beautiful awaits...</h1>
-        </div>
+        <div class="entry-stage">
 
-        <div class="envelope-wrapper">
+            <img class="entry-image" src="assets/hallway.jpeg"
+                 alt="A hallway of flower arches leading to a bright window" draggable="false">
 
-            <div class="envelope">
-                <div class="envelope-back"></div>
-                <div class="envelope-paper"></div>
-                <div class="envelope-left"></div>
-                <div class="envelope-right"></div>
-                <div class="envelope-bottom"></div>
-                <div class="envelope-top"></div>
+            <!-- Plays after the first tap -->
+            <video class="entry-video" id="entryVideo" src="assets/entervideo.mp4"
+                   playsinline preload="auto"></video>
 
-                <div class="wax-seal">M</div>
+            <div class="entry-prompt">
+                <p class="entry-title">Click to open the door</p>
+                <p class="entry-subtitle" lang="ar" dir="rtl">اضغط لفتح الباب</p>
             </div>
 
         </div>
 
-        <button id="openButton" class="open-button">
-            OPEN YOUR INVITATION
-        </button>
-
-        <p class="footer-note">MADE WITH LOVE BY MEMKEEP</p>
-
     </main>
-        
+
 
     <!-- Background Wedding Music -->
     <audio id="weddingMusic" loop preload="auto">
