@@ -1,4 +1,5 @@
 
+@import url('https://fonts.googleapis.com/css2?family=Ephesis&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@300;400;500&display=swap');
 
 :root {
@@ -8,6 +9,7 @@
     --mauve: #8B6862;
     --brown: #51413D;
     --paper: #F0E9E2;
+    --dark: #D2C2B5;
     --tan: #A8957A;
 }
 
@@ -301,7 +303,7 @@ body.entry-active {
 
 .hero-forever {
     font-family: 'Pinyon Script', 'Birthstone', cursive;
-    font-size: clamp(46px, 14vw, 62px);
+    font-size: clamp(46px, 14vw, 40px);
     line-height: 1.2;
     margin-top: 2px;
 }
@@ -422,7 +424,7 @@ body.entry-active {
     font-family: 'Amiri Quran', 'Amiri', serif;
     font-size: clamp(30px, 8.6vw, 44px);
     line-height: 2.1;
-    color: #1E1A18;
+    color: #2B2220;
 }
 
 .verse-ref {
@@ -432,31 +434,19 @@ body.entry-active {
     color: var(--tan);
 }
 
-.brand-name {
-    margin-top: 70px;
-    font-family: 'Jost', 'Montserrat', sans-serif;
-    font-weight: 300;
-    font-size: 10px;
-    letter-spacing: 0.5em;
-    padding-left: 0.5em;
-    color: var(--tan);
-}
-
 @media (prefers-reduced-motion: reduce) {
     .scroll-down svg {
         animation: none;
     }
 }
 
-/* Part 3: countdown (darker band) */
+/* Part 3: countdown (the dark band) */
 
 .countdown {
     padding: 96px 16px 100px;
     text-align: center;
-    color: #F4ECE3;
-    background:
-        radial-gradient(ellipse at 50% 28%, #4A3C36 0%, rgba(74, 60, 54, 0) 68%),
-        #33282A;
+    color: #3A2E28;
+    background: var(--dark);
 }
 
 .cd-label {
@@ -465,7 +455,7 @@ body.entry-active {
     font-size: clamp(12px, 3.4vw, 15px);
     letter-spacing: 0.34em;
     padding-left: 0.34em;
-    color: #C9AE8C;
+    color: #6A5440;
 }
 
 .cd-title {
@@ -474,7 +464,7 @@ body.entry-active {
     font-size: clamp(46px, 13.5vw, 66px);
     font-weight: 400;
     line-height: 1.15;
-    color: #F8F1E9;
+    color: #2B2220;
     text-wrap: balance;
 }
 
@@ -496,7 +486,7 @@ body.entry-active {
     font-family: 'Pinyon Script', 'Birthstone', cursive;
     font-size: clamp(44px, 14vw, 64px);
     line-height: 1.1;
-    color: #D8BC98;
+    color: #6B4D32;
     font-variant-numeric: lining-nums;
 }
 
@@ -506,7 +496,7 @@ body.entry-active {
     width: 78%;
     height: 1px;
     margin: 12px 0 20px;
-    background: linear-gradient(90deg, rgba(216, 188, 152, 0), rgba(216, 188, 152, 0.85), rgba(216, 188, 152, 0));
+    background: linear-gradient(90deg, rgba(107, 77, 50, 0), rgba(107, 77, 50, 0.8), rgba(107, 77, 50, 0));
 }
 
 .cd-unit {
@@ -515,7 +505,7 @@ body.entry-active {
     font-size: clamp(9.5px, 2.9vw, 12.5px);
     letter-spacing: 0.2em;
     padding-left: 0.2em;
-    color: rgba(244, 236, 227, 0.74);
+    color: rgba(58, 46, 40, 0.85);
 }
 
 .cd-date {
@@ -525,7 +515,7 @@ body.entry-active {
     font-size: clamp(14px, 4vw, 17px);
     letter-spacing: 0.34em;
     padding-left: 0.34em;
-    color: rgba(244, 236, 227, 0.62);
+    color: rgba(58, 46, 40, 0.72);
 }
 
 /* Part 4: venue */
@@ -547,20 +537,20 @@ body.entry-active {
 
 .venue-name {
     margin-top: 40px;
-    font-family: 'Pinyon Script', 'Birthstone', cursive;
+    font-family: 'Aref Ruqaa', serif;
     font-size: clamp(46px, 13.2vw, 64px);
     font-weight: 400;
     line-height: 1.2;
-    color: #1C1816;
+    color: #2B2220;
     text-wrap: balance;
 }
 
 .venue-city {
     margin-top: 14px;
-    font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(30px, 8.4vw, 40px);
+    font-family: 'Aref Ruqaa', serif;
+    font-size: clamp(30px, 8.4vw, 32px);
     font-weight: 400;
-    color: #2B2421;
+    color: #2B2220;
 }
 
 .venue-photo {
@@ -615,9 +605,9 @@ body.entry-active {
 }
 
 .guestbook {
-    padding: 92px 24px 90px;
+    padding: 92px 24px 100px;
     text-align: center;
-    background: #F9F0DC;
+    background: var(--paper);
 }
 
 .gb-label {
@@ -627,7 +617,7 @@ body.entry-active {
     font-size: clamp(12px, 3.4vw, 14px);
     letter-spacing: 0.3em;
     padding-left: 0.3em;
-    color: #C8A24E;
+    color: #B38F3E;
     text-decoration: none;
 }
 
@@ -647,7 +637,7 @@ body.entry-active {
     font-size: clamp(32px, 9.4vw, 44px);
     line-height: 1.35;
     letter-spacing: 0.04em;
-    color: #0F0B0A;
+    color: #2B2220;
     text-wrap: balance;
 }
 
@@ -712,7 +702,7 @@ body.entry-active {
     padding: 25px 20px;
     border: none;
     border-radius: 999px;
-    background: #0F0B0A;
+    background: #2B2220;
     color: #fff;
     font-family: 'Jost', 'Montserrat', sans-serif;
     font-weight: 400;
@@ -756,6 +746,128 @@ body.entry-active {
     font-family: 'Aref Ruqaa', serif;
     font-style: normal;
     font-size: 20px;
+}
+
+/* Footer (dark band) */
+
+.site-footer {
+    padding: 88px 24px 130px;
+    text-align: center;
+    color: #3A2E28;
+    background: var(--dark);
+}
+
+.ft-names {
+    font-family: 'Pinyon Script', 'Birthstone', cursive;
+    font-size: clamp(50px, 15vw, 72px);
+    line-height: 1.15;
+    color: #2B2220;
+    text-wrap: balance;
+}
+
+.ft-line {
+    display: block;
+    width: 150px;
+    max-width: 50%;
+    height: 1px;
+    margin: 26px auto 36px;
+    background: linear-gradient(90deg, rgba(107, 77, 50, 0), rgba(107, 77, 50, 0.75), rgba(107, 77, 50, 0));
+}
+
+.ft-created {
+    font-family: 'Jost', 'Montserrat', sans-serif;
+    font-weight: 300;
+    font-size: 11px;
+    letter-spacing: 0.42em;
+    padding-left: 0.42em;
+    color: #6A5440;
+}
+
+.ft-brand {
+    margin-top: 10px;
+    font-family: 'Jost', 'Montserrat', sans-serif;
+    font-weight: 400;
+    font-size: clamp(20px, 6vw, 24px);
+    letter-spacing: 0.5em;
+    padding-left: 0.5em;
+    color: #2B2220;
+}
+
+.ft-social {
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+    margin-top: 38px;
+    list-style: none;
+}
+
+.ft-social a {
+    width: 54px;
+    height: 54px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1.5px solid #3A2E28;
+    border-radius: 50%;
+    color: #3A2E28;
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+.ft-social a:hover,
+.ft-social a:focus-visible {
+    background: #3A2E28;
+    color: var(--dark);
+}
+
+.ft-social svg {
+    width: 22px;
+    height: 22px;
+}
+
+.ft-phone {
+    display: inline-block;
+    margin-top: 28px;
+    font-family: 'Jost', 'Montserrat', sans-serif;
+    font-weight: 300;
+    font-size: 14px;
+    letter-spacing: 0.22em;
+    color: #4E4036;
+    text-decoration: none;
+}
+
+.ft-phone:hover {
+    color: #2B2220;
+}
+
+/* Calm reveal while scrolling */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity 1s ease, transform 1.1s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.reveal.in-view {
+    opacity: 1;
+    transform: none;
+}
+
+/* the scroll cue keeps its own centering transform */
+.scroll-down.reveal,
+.scroll-down.reveal.in-view {
+    transform: translateX(-50%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+
+    .scroll-down.reveal {
+        transform: translateX(-50%);
+    }
 }
 
 /* Floating Music Button */

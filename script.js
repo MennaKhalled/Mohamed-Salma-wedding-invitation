@@ -216,6 +216,57 @@ gbForm.addEventListener("submit", async function (event) {
 
 
 
+// Calm reveal: each detail fades in and rises slightly as it scrolls into view
+
+const revealTargets = [
+    ".hero-label", ".hero .rule", ".couple", ".hero-invite", ".hero-forever",
+    ".hero-day", ".hero-date", ".hero-venue", ".hero-chapter", ".scroll-down",
+    ".verse-note", ".verse-bismillah", ".verse-text", ".verse-ref",
+    ".cd-label", ".cd-title", ".cd-item", ".cd-date",
+    ".venue-label", ".venue-name", ".venue-city", ".venue-photo", ".venue-button",
+    ".gb-label", ".gb-title", ".gb-line", ".gb-card",
+    ".ft-names", ".ft-line", ".ft-created", ".ft-brand", ".ft-social li", ".ft-phone"
+];
+
+const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+if ("IntersectionObserver" in window && !prefersReducedMotion) {
+
+    const revealObserver = new IntersectionObserver(function (entries) {
+
+        let order = 0;
+
+        entries.forEach(function (entry) {
+
+            if (!entry.isIntersecting) return;
+
+            const item = entry.target;
+            revealObserver.unobserve(item);
+
+            // Items that appear together arrive one after another
+            const delay = Math.min(order, 8) * 110;
+            order++;
+
+            item.style.transitionDelay = delay + "ms";
+            item.classList.add("in-view");
+
+            // Once shown, hand the element back to its normal styles
+            setTimeout(function () {
+                item.classList.remove("reveal", "in-view");
+                item.style.transitionDelay = "";
+            }, delay + 1400);
+        });
+
+    }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+
+    document.querySelectorAll(revealTargets.join(",")).forEach(function (item) {
+        item.classList.add("reveal");
+        revealObserver.observe(item);
+    });
+}
+
+
+
 // Wedding Music Controls
 
 const weddingMusic = document.getElementById("weddingMusic");

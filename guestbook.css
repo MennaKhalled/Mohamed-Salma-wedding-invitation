@@ -1,5 +1,5 @@
 :root {
-    --cream: #F9F0DC;
+    --cream: #F0E9E2;
     --gold: #C8A24E;
     --gold-soft: #E6CF98;
     --ink: #0F0B0A;
@@ -56,7 +56,7 @@ body {
     font-size: 13px;
     letter-spacing: 0.3em;
     padding-left: 0.3em;
-    color: var(--gold);
+    color: #B38F3E;
 }
 
 .title {
