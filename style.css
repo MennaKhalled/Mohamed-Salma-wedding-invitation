@@ -1,5 +1,5 @@
 
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@300;400;500&family=Amiri:wght@400;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@300;400;500&display=swap');
 
 :root {
     --ivory: #F8F4EE;
@@ -7,6 +7,8 @@
     --rose: #C9A69B;
     --mauve: #8B6862;
     --brown: #51413D;
+    --paper: #F0E9E2;
+    --tan: #A8957A;
 }
 
 * {
@@ -147,28 +149,18 @@ body.entry-active {
 }
 
 @media (prefers-reduced-motion: reduce) {
+    .entry-title,
     .entry-subtitle {
         animation: none;
     }
-}
-
-.invitation-label {
-    font-family: 'Montserrat', sans-serif;
-    font-size: 9px;
-    letter-spacing: 4px;
-    color: var(--mauve);
 }
 
 /* Invitation Screen */
 
 .invitation-screen {
     display: none;
-    min-height: 100vh;
-    padding: 45px 20px;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    background: var(--ivory);
+    flex-direction: column;
+    background: var(--paper);
     opacity: 0;
     transition: opacity 1.2s ease;
 }
@@ -177,82 +169,284 @@ body.entry-active {
     opacity: 1;
 }
 
-.invitation-content {
-    width: min(100%, 520px);
-    padding: 65px 25px;
-    border: 1px solid #DCC8BA;
-    outline: 1px solid #DCC8BA;
-    outline-offset: 7px;
+/* Part 1: hero */
+
+.hero {
+    position: relative;
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 56px 26px 130px;
+    overflow: hidden;
+    text-align: center;
+    color: #fff;
+    background: #4a3a35 url('assets/hallway.jpg') center / cover no-repeat;
 }
 
-.invitation-content h1 {
-    font-size: clamp(48px, 10vw, 75px);
+.hero-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+/* Even tint so white text stays readable on any video */
+.hero-shade {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg,
+        rgba(38, 28, 25, 0.56) 0%,
+        rgba(38, 28, 25, 0.48) 55%,
+        rgba(38, 28, 25, 0.36) 100%);
+}
+
+/* Shadow at the bottom that melts the video into the next part */
+.hero::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 36%;
+    background: linear-gradient(to bottom,
+        rgba(240, 233, 226, 0) 0%,
+        rgba(240, 233, 226, 0.5) 50%,
+        var(--paper) 100%);
+    pointer-events: none;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    width: min(100%, 430px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-shadow: 0 1px 14px rgba(25, 17, 14, 0.4);
+}
+
+.hero-label,
+.hero-invite,
+.hero-day,
+.hero-venue {
+    font-family: 'Jost', 'Montserrat', sans-serif;
+    font-weight: 300;
+    text-transform: uppercase;
+}
+
+.hero-label {
+    font-size: 11px;
+    letter-spacing: 0.42em;
+    padding-left: 0.42em;
+    color: rgba(255, 255, 255, 0.88);
+}
+
+/* Thin line, small diamond, thin line */
+.rule {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 16px 0;
+}
+
+.rule span {
+    flex: 1;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.55);
+}
+
+.rule i {
+    width: 5px;
+    height: 5px;
+    background: rgba(255, 255, 255, 0.85);
+    transform: rotate(45deg);
+}
+
+.couple {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 6px 0 24px;
     font-weight: 400;
-    margin: 35px 0 20px;
-    color: var(--mauve);
+    line-height: 1;
+    color: #fff;
 }
 
-.invitation-content h1 span {
+.couple .name {
+    font-family: 'Pinyon Script', 'Birthstone', cursive;
+    font-size: clamp(56px, 17vw, 84px);
+    line-height: 1.05;
+}
+
+.couple .amp {
+    font-family: 'Pinyon Script', 'Birthstone', cursive;
+    font-size: clamp(34px, 10vw, 48px);
+    margin: 6px 0 2px;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.hero-invite {
+    max-width: 300px;
+    font-size: 11.5px;
+    line-height: 2.1;
+    letter-spacing: 0.32em;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.hero-forever {
+    font-family: 'Pinyon Script', 'Birthstone', cursive;
+    font-size: clamp(46px, 14vw, 62px);
+    line-height: 1.2;
+    margin-top: 2px;
+}
+
+.hero-day {
+    font-size: 11px;
+    letter-spacing: 0.42em;
+    padding-left: 0.42em;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.hero-date {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 10px 0 14px;
+    font-family: 'Jost', 'Montserrat', sans-serif;
+    font-weight: 200;
+    font-size: clamp(19px, 5.4vw, 23px);
+    letter-spacing: 0.3em;
+    color: #fff;
+}
+
+.hero-date span {
+    padding-left: 0.3em;
+}
+
+.hero-date b {
+    width: 1px;
+    height: 1.1em;
+    margin: 0 0.9em;
+    background: rgba(255, 255, 255, 0.7);
+}
+
+.hero-venue {
+    font-size: 11px;
+    line-height: 2.2;
+    letter-spacing: 0.32em;
+    padding-left: 0.32em;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.hero-chapter {
+    font-family: 'Pinyon Script', 'Birthstone', cursive;
+    font-size: clamp(30px, 8.6vw, 38px);
+    line-height: 1.3;
+    color: rgba(255, 255, 255, 0.95);
+}
+
+/* Scroll cue */
+
+.scroll-down {
+    position: absolute;
+    left: 50%;
+    bottom: calc(30px + env(safe-area-inset-bottom, 0px));
+    z-index: 3;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    font-family: 'Jost', 'Montserrat', sans-serif;
+    font-weight: 300;
+    font-size: 15px;
+    letter-spacing: 0.3em;
+    padding-left: 0.3em;
+    color: #7A5D57;
+    text-decoration: none;
+}
+
+.scroll-down svg {
+    animation: scrollNudge 2.2s ease-in-out infinite;
+}
+
+@keyframes scrollNudge {
+    0%, 100% { transform: translateY(0); opacity: 0.6; }
+    50%      { transform: translateY(5px); opacity: 1; }
+}
+
+.scroll-down:focus-visible {
+    outline: 1px solid var(--mauve);
+    outline-offset: 6px;
+}
+
+/* Part 2: Quran verse */
+
+.verse {
+    padding: 90px 26px 150px;
+    text-align: center;
+    background: var(--paper);
+}
+
+.verse-note {
+    max-width: 340px;
+    margin: 0 auto 56px;
+    font-family: 'Jost', 'Montserrat', sans-serif;
     font-style: italic;
-    color: var(--rose);
+    font-weight: 300;
+    font-size: clamp(17px, 4.6vw, 20px);
+    line-height: 1.85;
+    color: #77706B;
 }
 
-.invitation-message {
-    font-size: 21px;
-    font-style: italic;
-    line-height: 1.7;
+.verse-bismillah {
+    max-width: 330px;
+    margin: 0 auto 54px;
+    font-family: 'Jost', 'Montserrat', sans-serif;
+    font-weight: 300;
+    font-size: clamp(14px, 4vw, 17px);
+    line-height: 2.2;
+    letter-spacing: 0.36em;
+    color: var(--tan);
 }
 
-.floral-divider {
-    color: var(--rose);
-    font-size: 25px;
-    margin: 35px 0;
+.verse-text {
+    max-width: 620px;
+    margin: 0 auto;
+    font-family: 'Amiri Quran', 'Amiri', serif;
+    font-size: clamp(30px, 8.6vw, 44px);
+    line-height: 2.1;
+    color: #1E1A18;
 }
 
-.invitation-date {
-    font-family: 'Montserrat', sans-serif;
-    letter-spacing: 4px;
-    font-size: 10px;
-}
-
-.invitation-content h2 {
-    font-size: 35px;
-    font-weight: 400;
-    margin: 15px 0 25px;
-    color: var(--mauve);
-}
-
-.invitation-location {
-    font-family: 'Montserrat', sans-serif;
-    font-size: 10px;
-    letter-spacing: 3px;
-    line-height: 2.5;
-}
-
-.closing-message {
+.verse-ref {
+    margin-top: 22px;
+    font-family: 'Aref Ruqaa', serif;
     font-size: 20px;
-    font-style: italic;
-    margin-top: 40px;
+    color: var(--tan);
 }
 
 .brand-name {
-    font-family: 'Montserrat', sans-serif;
-    font-size: 9px;
-    letter-spacing: 5px;
-    color: var(--rose);
-    margin-top: 45px;
+    margin-top: 90px;
+    font-family: 'Jost', 'Montserrat', sans-serif;
+    font-weight: 300;
+    font-size: 10px;
+    letter-spacing: 0.5em;
+    padding-left: 0.5em;
+    color: var(--tan);
 }
 
-/* Responsive */
-
-@media (max-width: 480px) {
-    .invitation-content {
-        padding: 50px 18px;
+@media (prefers-reduced-motion: reduce) {
+    .scroll-down svg {
+        animation: none;
     }
 }
-
-
-
 
 /* Floating Music Button */
 
@@ -305,5 +499,22 @@ body.entry-active {
 
     50% {
         transform: scale(1.3);
+    }
+}
+
+
+@media (max-width: 480px) {
+    .music-button {
+        width: 48px;
+        height: 48px;
+        padding: 0;
+        justify-content: center;
+        gap: 0;
+        right: 16px;
+        bottom: 22px;
+    }
+
+    .music-button #musicText {
+        display: none;
     }
 }

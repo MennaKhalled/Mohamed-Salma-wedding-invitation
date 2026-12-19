@@ -6,9 +6,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Wedding Invitation | MemKeep</title>
 
-    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Birthstone&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=El+Messiri:wght@400;500;600;700&display=swap" rel="stylesheet">    
+    <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=El+Messiri:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Jost:ital,wght@0,200;0,300;0,400;1,300&family=Amiri+Quran&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body class="entry-active">
@@ -52,35 +56,73 @@
             <span id="musicText">PLAY MUSIC</span>
         </button>
 
-        <div class="invitation-content">
+        <!-- Part 1: hero over the background video -->
+        <section class="hero" id="hero">
 
-            <p class="invitation-label">TOGETHER WITH THEIR FAMILIES</p>
+            <video class="hero-video" id="heroVideo" src="assets/vid2.mp4"
+                   poster="assets/hallway.jpg" muted loop playsinline preload="auto"></video>
+            <div class="hero-shade"></div>
 
-            <h1>Mohamed <span>&</span> Salma</h1>
+            <div class="hero-content">
 
-            <p class="invitation-message">
-                Joyfully invite you to celebrate
-                their wedding day.
+                <p class="hero-label">TOGETHER WITH THEIR FAMILIES</p>
+
+                <div class="rule" aria-hidden="true"><span></span><i></i><span></span></div>
+
+                <h1 class="couple">
+                    <span class="name">Mohamed</span>
+                    <span class="amp">&amp;</span>
+                    <span class="name">Salma</span>
+                </h1>
+
+                <p class="hero-invite">INVITE YOU TO CELEBRATE THE BEGINNING OF THEIR</p>
+                <p class="hero-forever">forever</p>
+
+                <div class="rule" aria-hidden="true"><span></span><i></i><span></span></div>
+
+                <p class="hero-day">SATURDAY</p>
+
+                <p class="hero-date" aria-label="25 June 2027">
+                    <span>25</span><b></b><span>06</span><b></b><span>2027</span>
+                </p>
+
+                <p class="hero-venue">
+                    THE GRAND CELEBRATION<br>
+                    CAIRO, EGYPT
+                </p>
+
+                <div class="rule" aria-hidden="true"><span></span><i></i><span></span></div>
+
+                <p class="hero-chapter">A new chapter begins</p>
+
+            </div>
+
+            <a class="scroll-down" id="scrollDown" href="#verse">
+                <span>Scroll Down</span>
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"
+                     stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M6 9l6 6 6-6"/>
+                </svg>
+            </a>
+
+        </section>
+
+        <!-- Part 2: Quran verse -->
+        <section class="verse" id="verse">
+
+            <p class="verse-note">Kindly Pause The Music Before<br>Reading The Quran Verse</p>
+
+            <p class="verse-bismillah">IN THE NAME OF THE MOST MERCIFUL</p>
+
+            <p class="verse-text" lang="ar" dir="rtl">
+                وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً
             </p>
 
-            <div class="floral-divider">✦ ❀ ✦</div>
-
-            <p class="invitation-date">SATURDAY</p>
-
-            <h2>25 . 06 . 2027</h2>
-
-            <p class="invitation-location">
-                THE GRAND CELEBRATION<br>
-                CAIRO, EGYPT
-            </p>
-
-            <p class="closing-message">
-                We can't wait to celebrate with you.
-            </p>
+            <p class="verse-ref" lang="ar" dir="rtl">سورة الروم · ٢١</p>
 
             <p class="brand-name">MEMKEEP</p>
 
-        </div>
+        </section>
 
     </main>
 

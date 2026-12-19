@@ -3,6 +3,8 @@
 const entryScreen = document.getElementById("entryScreen");
 const entryVideo = document.getElementById("entryVideo");
 const invitationScreen = document.getElementById("invitationScreen");
+const heroVideo = document.getElementById("heroVideo");
+const scrollDown = document.getElementById("scrollDown");
 
 let entryStarted = false;
 let invitationRevealed = false;
@@ -14,9 +16,8 @@ function beginEntrance() {
 
     entryScreen.classList.add("started");
 
-    // This tap is the user gesture the browser needs: unlock the music now,
-    // so it can start by itself when the video ends.
-    unlockWeddingMusic();
+    // The wedding music starts with the very first tap
+    startWeddingMusic();
 
     // Show the video only once its first frame is on screen (no black flash)
     entryVideo.addEventListener("playing", function () {
@@ -47,8 +48,13 @@ function revealInvitation() {
         invitationScreen.classList.add("show");
         entryScreen.classList.add("leaving");
 
-        // Start wedding music automatically
-        startWeddingMusic();
+        // Background video of the first part
+        const heroPlay = heroVideo.play();
+        if (heroPlay !== undefined) {
+            heroPlay.catch(function () {});
+        }
+
+        updateMusicButton();
     });
 
     setTimeout(function () {
@@ -63,6 +69,12 @@ entryScreen.addEventListener("keydown", function (event) {
         event.preventDefault();
         beginEntrance();
     }
+});
+
+// "Scroll Down" cue -> Quran verse section
+scrollDown.addEventListener("click", function (event) {
+    event.preventDefault();
+    document.getElementById("verse").scrollIntoView({ behavior: "smooth" });
 });
 
 // Video finished (or the file is missing / broken): open the invitation
@@ -85,29 +97,7 @@ const musicText = document.getElementById("musicText");
 let musicIsPlaying = false;
 
 
-// Called on the first tap: play-then-pause silently so the browser
-// allows the music to start later without another tap.
-function unlockWeddingMusic() {
-
-    weddingMusic.muted = true;
-
-    const unlock = weddingMusic.play();
-
-    if (unlock !== undefined) {
-        unlock.then(function () {
-            // If the invitation is already open, leave the music playing
-            if (!invitationRevealed) {
-                weddingMusic.pause();
-                weddingMusic.currentTime = 0;
-            }
-            weddingMusic.muted = false;
-        }).catch(function () {
-            weddingMusic.muted = false;
-        });
-    }
-}
-
-// Start music automatically when invitation appears
+// Start the wedding music (called by the first tap on the entrance screen)
 function startWeddingMusic() {
 
     weddingMusic.volume = 0.35;
