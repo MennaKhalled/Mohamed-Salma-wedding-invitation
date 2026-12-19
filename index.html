@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Birthstone&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=El+Messiri:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Jost:ital,wght@0,200;0,300;0,400;1,300&family=Amiri+Quran&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Jost:ital,wght@0,200;0,300;0,400;1,300&family=Amiri+Quran&family=Cinzel:wght@600;700&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="style.css">
 </head>
@@ -120,12 +120,96 @@
 
             <p class="verse-ref" lang="ar" dir="rtl">سورة الروم · ٢١</p>
 
+        </section>
+
+        <!-- Part 3: countdown (darker band) -->
+        <section class="countdown" id="countdown">
+
+            <p class="cd-label">COUNTING EVERY MOMENT</p>
+
+            <h2 class="cd-title">Until we say yes</h2>
+
+            <div class="cd-grid" role="timer" aria-label="Countdown to the wedding">
+                <div class="cd-item">
+                    <span class="cd-num" id="cdDays">00</span>
+                    <i class="cd-line" aria-hidden="true"></i>
+                    <span class="cd-unit">DAYS</span>
+                </div>
+                <div class="cd-item">
+                    <span class="cd-num" id="cdHours">00</span>
+                    <i class="cd-line" aria-hidden="true"></i>
+                    <span class="cd-unit">HOURS</span>
+                </div>
+                <div class="cd-item">
+                    <span class="cd-num" id="cdMinutes">00</span>
+                    <i class="cd-line" aria-hidden="true"></i>
+                    <span class="cd-unit">MINUTES</span>
+                </div>
+                <div class="cd-item">
+                    <span class="cd-num" id="cdSeconds">00</span>
+                    <i class="cd-line" aria-hidden="true"></i>
+                    <span class="cd-unit">SECONDS</span>
+                </div>
+            </div>
+
+            <p class="cd-date">02 · 01 · 2027</p>
+
+        </section>
+
+        <!-- Part 4: venue -->
+        <section class="venue" id="venue">
+
+            <p class="venue-label">THE VENUE</p>
+
+            <h2 class="venue-name">Al Malakya Hall</h2>
+            <p class="venue-city">Sohag, Egypt</p>
+
+            <figure class="venue-photo">
+                <img src="assets/qa3a.jpeg" alt="Al Malakya Hall" loading="lazy">
+            </figure>
+
+            <a class="venue-button" href="https://maps.app.goo.gl/9rgLq1NunBYp3bDFA"
+               target="_blank" rel="noopener noreferrer">OPEN IN MAPS</a>
+
+        </section>
+
+        <!-- Part 5: guest book (RSVP messages) -->
+        <section class="guestbook" id="guestbook">
+
+            <!-- Quiet entrance to the couple's private page of messages -->
+            <a class="gb-label" href="guestbook.html">GUEST BOOK</a>
+
+            <h2 class="gb-title">Leave Us A Message</h2>
+            <i class="gb-line" aria-hidden="true"></i>
+
+            <form class="gb-card" id="gbForm">
+
+                <label class="sr-only" for="gbName">Your name</label>
+                <input class="gb-input" id="gbName" name="name" type="text"
+                       placeholder="Your Name" maxlength="80" autocomplete="name" required>
+
+                <label class="sr-only" for="gbMessage">Your message</label>
+                <textarea class="gb-input gb-textarea" id="gbMessage" name="message" rows="4"
+                          placeholder="Will you be joining us? Leave a &quot;Yes&quot; or &quot;No&quot; with your sweet note..."
+                          maxlength="1000" required></textarea>
+
+                <!-- Hidden trap for spam bots; real visitors never see or fill it -->
+                <input class="gb-trap" id="gbTrap" name="website" type="text"
+                       tabindex="-1" autocomplete="off" aria-hidden="true">
+
+                <button class="gb-send" id="gbSend" type="submit">SEND WITH LOVE</button>
+
+            </form>
+
+            <div class="gb-status" id="gbStatus" role="status" aria-live="polite"></div>
+
             <p class="brand-name">MEMKEEP</p>
 
         </section>
 
     </main>
 
+    <script src="config.js"></script>
     <script src="script.js"></script>
 
 </body>
